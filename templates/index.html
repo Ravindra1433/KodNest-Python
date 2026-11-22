@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>వరకుంట గ్రామ పంచాయతీ ఎన్నికల పోలింగ్ | Varakuntla Panchayat Polling</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gautami&family=Poppins:wght@400;600;700;800&family=Ramabhadra&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --accent: #f59e0b;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text-dark: #0f172a;
+            --text-muted: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', 'Ramabhadra', 'Gautami', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(180deg, #e0f2fe 0%, #f8fafc 40%, #f1f5f9 100%);
+            min-height: 100vh;
+            color: var(--text-dark);
+            padding-bottom: 50px;
+        }
+
+        .header-container {
+            max-width: 1050px;
+            margin: 15px auto;
+            padding: 0 15px;
+            text-align: center;
+        }
+
+        .banner-wrapper {
+            background: #fff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            border: 2px solid #cbd5e1;
+        }
+
+        .banner-img {
+            width: 100%;
+            height: auto;
+            display: block;
+            max-height: 230px;
+            object-fit: cover;
+            object-position: top;
+        }
+
+        .header-content {
+            padding: 20px 15px;
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+            color: white;
+        }
+
+        .header-content h1 {
+            font-size: 1.9rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+            color: #fef08a;
+            text-shadow: 1px 2px 4px rgba(0,0,0,0.4);
+        }
+
+        .header-content h2 {
+            font-size: 1.3rem;
+            color: #ffffff;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .header-content p {
+            font-size: 0.95rem;
+            color: #e2e8f0;
+        }
+
+        .instructions {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 12px 20px;
+            background: #fef3c7;
+            border-left: 5px solid #f59e0b;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .instructions .icon {
+            font-size: 1.6rem;
+        }
+
+        .instructions-text {
+            font-size: 0.95rem;
+            color: #78350f;
+            font-weight: 600;
+        }
+
+        /* Candidate Grid */
+        .candidates-grid {
+            max-width: 1050px;
+            margin: 25px auto;
+            padding: 0 15px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 25px;
+        }
+
+        .candidate-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 3px solid #e2e8f0;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.06);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .candidate-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .candidate-card.border-red:hover { border-color: #dc2626; }
+        .candidate-card.border-blue:hover { border-color: #2563eb; }
+        .candidate-card.border-green:hover { border-color: #15803d; }
+
+        .card-banner-img {
+            width: 100%;
+            height: 180px;
+            object-fit: contain;
+            background: #fff;
+            padding: 8px;
+            border-bottom: 2px solid #f1f5f9;
+        }
+
+        .symbol-badge-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: -30px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .symbol-pill {
+            background: #ffffff;
+            padding: 6px 16px;
+            border-radius: 9999px;
+            border: 2px solid #e2e8f0;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            font-weight: 700;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card-body {
+            padding: 20px 18px 24px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            justify-content: space-between;
+        }
+
+        .candidate-name-te {
+            font-size: 1.45rem;
+            font-weight: 800;
+            margin-bottom: 3px;
+        }
+
+        .candidate-name-en {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .symbol-name-display {
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 8px 12px;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            color: #334155;
+            font-weight: 600;
+        }
+
+        .vote-btn {
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 12px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+            width: 100%;
+        }
+
+        .vote-btn:hover {
+            opacity: 0.95;
+            transform: scale(1.02);
+        }
+
+        .btn-red { background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%); box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3); }
+        .btn-blue { background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%); box-shadow: 0 4px 12px rgba(29, 78, 216, 0.3); }
+        .btn-green { background: linear-gradient(135deg, #15803d 0%, #22c55e 100%); box-shadow: 0 4px 12px rgba(21, 128, 61, 0.3); }
+
+        /* Already Voted Banner */
+        .voted-lock {
+            max-width: 800px;
+            margin: 20px auto;
+            background: #ecfdf5;
+            border: 2px solid #a7f3d0;
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+            color: #065f46;
+            display: none;
+        }
+
+        /* Modal Dialog */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            padding: 20px;
+        }
+
+        .modal-card {
+            background: white;
+            border-radius: 20px;
+            max-width: 440px;
+            width: 100%;
+            padding: 28px 24px;
+            text-align: center;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-symbol-img {
+            width: 120px;
+            height: 90px;
+            object-fit: contain;
+            margin: 10px auto;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 22px;
+        }
+
+        .btn-secondary {
+            flex: 1;
+            padding: 12px;
+            background: #e2e8f0;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-confirm {
+            flex: 1.5;
+            padding: 12px;
+            background: #16a34a;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(22, 163, 74, 0.3);
+        }
+
+        /* Success screen */
+        .success-box {
+            display: none;
+            text-align: center;
+        }
+
+        .ink-finger-icon {
+            font-size: 4rem;
+            margin-bottom: 10px;
+            animation: bounce 1s infinite alternate;
+        }
+
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-8px); }
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: var(--text-muted);
+            font-size: 0.88rem;
+        }
+
+        .admin-link {
+            display: inline-block;
+            margin-top: 10px;
+            color: #64748b;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 8px;
+            background: #e2e8f0;
+            transition: all 0.2s;
+        }
+
+        .admin-link:hover {
+            background: #cbd5e1;
+            color: #0f172a;
+        }
+
+        @media (max-width: 640px) {
+            .header-content h1 { font-size: 1.45rem; }
+            .header-content h2 { font-size: 1.1rem; }
+            .candidate-card { max-width: 360px; margin: 0 auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-container">
+        <div class="banner-wrapper">
+            <img src="/static/images/header_banner.jpg" alt="వరకుంట గ్రామ పంచాయతీ ఎన్నికల పోస్టర్" class="banner-img">
+            <div class="header-content">
+                <h1>వరకుంట గ్రామ పంచాయతీ ఎన్నికల పోలింగ్</h1>
+                <h2>ఎవరు గెలుస్తారు ? మీ ఓటు ఎవరికీ ?</h2>
+                <p>Varakuntla Grama Panchayat Elections • Public Opinion Polling</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Instructions Banner -->
+    <div class="instructions">
+        <div class="icon">🗳️</div>
+        <div class="instructions-text">
+            మీ అభిమాన అభ్యర్థి లేదా గుర్తుపై క్లిక్ చేసి మీ అమూల్యమైన ఓటును వేయండి. (Click on your candidate or symbol to cast your vote).
+        </div>
+    </div>
+
+    <!-- Already Voted Notice -->
+    <div id="votedNotice" class="voted-lock">
+        <h3>✅ మీ ఓటు ఇప్పటికే నమోదైంది! (You have already voted!)</h3>
+        <p style="margin-top: 4px; font-size: 0.9rem;">ఈ పోలింగ్‌లో ప్రతి పరికరం నుండి ఒక్కసారి మాత్రమే ఓటు వేయడానికి అనుమతి ఉంది.</p>
+        <button onclick="resetLocalVote()" style="margin-top: 10px; font-size: 0.75rem; background: none; border: 1px dashed #059669; color: #059669; padding: 4px 10px; border-radius: 6px; cursor: pointer;">
+            🔄 టెస్టింగ్ కోసం మళ్లీ ఓటు వేయాలా? (Allow Re-vote for Testing)
+        </button>
+    </div>
+
+    <!-- Candidates Grid -->
+    <div class="candidates-grid" id="candidatesGrid">
+        {% for c in candidates %}
+        <div class="candidate-card {% if loop.index == 1 %}border-red{% elif loop.index == 2 %}border-blue{% else %}border-green{% endif %}" 
+             onclick="openVoteModal({{ c.id }}, '{{ c.name_te }}', '{{ c.name_en }}', '{{ c.symbol_te }}', '{{ c.symbol_en }}', '{{ c.card_image }}')">
+            
+            <img src="{{ c.card_image }}" alt="{{ c.name_te }}" class="card-banner-img">
+            
+            <div class="symbol-badge-container">
+                <div class="symbol-pill">
+                    <span>గుర్తు:</span>
+                    <span style="color: {{ c.color }};">{{ c.symbol_te }} ({{ c.symbol_en }})</span>
+                </div>
+            </div>
+
+            <div class="card-body">
+                <div>
+                    <h3 class="candidate-name-te" style="color: {{ c.color }};">{{ c.name_te }}</h3>
+                    <p class="candidate-name-en">{{ c.name_en }}</p>
+                </div>
+
+                <div class="symbol-name-display">
+                    🗳️ ఎన్నికల గుర్తు: <strong>{{ c.symbol_te }}</strong>
+                </div>
+
+                <button class="vote-btn {% if loop.index == 1 %}btn-red{% elif loop.index == 2 %}btn-blue{% else %}btn-green{% endif %}" type="button">
+                    <span>👆 ఓటు వేయండి (Vote)</span>
+                </button>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Vote Confirmation Modal -->
+    <div class="modal-overlay" id="voteModal">
+        <div class="modal-card">
+            <div id="confirmStep">
+                <h3 style="font-size: 1.25rem; color: #1e3a8a; margin-bottom: 8px;">ఓటు నిర్ధారణ (Confirm Vote)</h3>
+                <p style="font-size: 0.95rem; color: #475569;">మీరు ఈ క్రింది అభ్యర్థికి ఓటు వేయాలనుకుంటున్నారా?</p>
+                
+                <img id="modalImg" src="" alt="Candidate" class="modal-symbol-img">
+                
+                <div style="background: #f8fafc; padding: 10px; border-radius: 10px; margin: 12px 0;">
+                    <h4 id="modalNameTe" style="font-size: 1.3rem; color: #0f172a; margin-bottom: 2px;"></h4>
+                    <p id="modalNameEn" style="font-size: 0.85rem; color: #64748b; margin-bottom: 6px;"></p>
+                    <p style="font-size: 0.9rem; font-weight: 700; color: #2563eb;">గుర్తు: <span id="modalSymbol"></span></p>
+                </div>
+
+                <div class="modal-actions">
+                    <button class="btn-secondary" onclick="closeModal()">రద్దు (Cancel)</button>
+                    <button class="btn-confirm" id="confirmVoteBtn" onclick="submitVote()">ఓటు వేయి (Submit Vote)</button>
+                </div>
+            </div>
+
+            <div id="successStep" class="success-box">
+                <div class="ink-finger-icon">🗳️☝️</div>
+                <h3 style="color: #16a34a; font-size: 1.4rem; margin-bottom: 8px;">ఓటు విజయవంతమైంది!</h3>
+                <p id="successMsg" style="font-size: 0.95rem; color: #334155; margin-bottom: 18px;"></p>
+                <div style="background: #ecfdf5; border: 1px solid #a7f3d0; padding: 10px; border-radius: 8px; font-size: 0.85rem; color: #065f46; margin-bottom: 16px;">
+                    🔒 పోలింగ్ నియమాల ప్రకారం ఫలితాలను అడ్మిన్ మాత్రమే వీక్షించగలరు.
+                    <br><small>(Results are kept confidential and visible only to the Admin).</small>
+                </div>
+                <button class="btn-confirm" style="width: 100%;" onclick="closeModal()">సరే (Done)</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio Beep Effect on Vote -->
+    <audio id="voteSound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRl9vT19XQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YU..." type="audio/wav">
+    </audio>
+
+    <footer>
+        <p>వరకుంట గ్రామ పంచాయతీ ఎన్నికల పోలింగ్ సిస్టమ్ © 2026</p>
+        <p style="font-size: 0.8rem; margin-top: 4px;">Designed for KodNest Python Project</p>
+        <a href="/admin" class="admin-link">🔒 అడ్మిన్ లాగిన్ (Admin Login)</a>
+    </footer>
+
+    <script>
+        let selectedCandidateId = null;
+
+        window.onload = function() {
+            if (localStorage.getItem('has_voted_panchayat')) {
+                document.getElementById('votedNotice').style.display = 'block';
+            }
+        };
+
+        function openVoteModal(id, nameTe, nameEn, symbolTe, symbolEn, cardImg) {
+            selectedCandidateId = id;
+            document.getElementById('modalNameTe').innerText = nameTe;
+            document.getElementById('modalNameEn').innerText = nameEn;
+            document.getElementById('modalSymbol').innerText = symbolTe + " (" + symbolEn + ")";
+            document.getElementById('modalImg').src = cardImg;
+
+            document.getElementById('confirmStep').style.display = 'block';
+            document.getElementById('successStep').style.display = 'none';
+            document.getElementById('voteModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('voteModal').style.display = 'none';
+        }
+
+        function submitVote() {
+            if (!selectedCandidateId) return;
+
+            const btn = document.getElementById('confirmVoteBtn');
+            btn.disabled = true;
+            btn.innerText = "నమోదవుతోంది... (Saving...)";
+
+            fetch('/api/vote', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ candidate_id: selectedCandidateId })
+            })
+            .then(res => res.json())
+            .then(data => {
+                btn.disabled = false;
+                btn.innerText = "ఓటు వేయి (Submit Vote)";
+
+                if (data.success) {
+                    localStorage.setItem('has_voted_panchayat', 'true');
+                    document.getElementById('confirmStep').style.display = 'none';
+                    document.getElementById('successStep').style.display = 'block';
+                    document.getElementById('successMsg').innerText = data.message;
+                    document.getElementById('votedNotice').style.display = 'block';
+                } else {
+                    alert(data.message || 'Error recording vote');
+                }
+            })
+            .catch(err => {
+                btn.disabled = false;
+                btn.innerText = "ఓటు వేయి (Submit Vote)";
+                alert('Connection error! Please check your network.');
+            });
+        }
+
+        function resetLocalVote() {
+            localStorage.removeItem('has_voted_panchayat');
+            document.getElementById('votedNotice').style.display = 'none';
+            alert('మీ పరికరం రీసెట్ చేయబడింది. ఇప్పుడు మీరు మళ్లీ ఓటు వేయవచ్చు! (Re-vote enabled for testing)');
+        }
+    </script>
+</body>
+</html>

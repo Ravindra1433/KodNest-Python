@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>వరకుంట గ్రామ పంచాయతీ ఎన్నికల పోలింగ్ | Standalone Polling</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Ramabhadra&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', 'Ramabhadra', sans-serif; }
+        body { background: linear-gradient(180deg, #e0f2fe 0%, #f8fafc 40%, #f1f5f9 100%); min-height: 100vh; color: #0f172a; padding-bottom: 50px; }
+        .header-container { max-width: 1050px; margin: 15px auto; padding: 0 15px; text-align: center; }
+        .banner-wrapper { background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1); border: 2px solid #cbd5e1; }
+        .banner-img { width: 100%; height: auto; display: block; max-height: 230px; object-fit: cover; }
+        .header-content { padding: 20px 15px; background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%); color: white; }
+        .header-content h1 { font-size: 1.9rem; font-weight: 800; margin-bottom: 6px; color: #fef08a; }
+        .header-content h2 { font-size: 1.3rem; color: #fff; font-weight: 700; margin-bottom: 4px; }
+        .header-content p { font-size: 0.95rem; color: #e2e8f0; }
+
+        .instructions { max-width: 900px; margin: 20px auto; padding: 12px 20px; background: #fef3c7; border-left: 5px solid #f59e0b; border-radius: 8px; display: flex; align-items: center; gap: 12px; }
+        .instructions-text { font-size: 0.95rem; color: #78350f; font-weight: 600; }
+
+        .candidates-grid { max-width: 1050px; margin: 25px auto; padding: 0 15px; display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 25px; }
+        .candidate-card { background: white; border-radius: 20px; overflow: hidden; border: 3px solid #e2e8f0; box-shadow: 0 10px 20px rgba(0,0,0,0.06); transition: all 0.3s ease; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; }
+        .candidate-card:hover { transform: translateY(-8px); box-shadow: 0 20px 30px rgba(0,0,0,0.12); }
+        .candidate-card.border-red:hover { border-color: #dc2626; }
+        .candidate-card.border-blue:hover { border-color: #2563eb; }
+        .candidate-card.border-green:hover { border-color: #15803d; }
+
+        .card-banner-img { width: 100%; height: 180px; object-fit: contain; background: #fff; padding: 8px; border-bottom: 2px solid #f1f5f9; }
+        .symbol-pill { background: #ffffff; padding: 6px 16px; border-radius: 9999px; border: 2px solid #e2e8f0; font-weight: 700; font-size: 0.9rem; text-align: center; margin: -20px auto 10px; width: fit-content; z-index: 2; position: relative; }
+        .card-body { padding: 15px 18px 22px; text-align: center; }
+        .candidate-name-te { font-size: 1.45rem; font-weight: 800; margin-bottom: 2px; }
+        .candidate-name-en { font-size: 0.92rem; color: #64748b; margin-bottom: 15px; }
+
+        .vote-btn { width: 100%; border: none; padding: 14px; border-radius: 12px; font-size: 1.05rem; font-weight: 700; color: white; cursor: pointer; transition: all 0.2s; }
+        .btn-red { background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%); }
+        .btn-blue { background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%); }
+        .btn-green { background: linear-gradient(135deg, #15803d 0%, #22c55e 100%); }
+
+        /* Modal */
+        .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(15,23,42,0.7); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; z-index: 100; padding: 20px; }
+        .modal-card { background: white; border-radius: 20px; max-width: 440px; width: 100%; padding: 28px 24px; text-align: center; box-shadow: 0 25px 50px rgba(0,0,0,0.25); }
+        .btn-confirm { padding: 12px 20px; background: #16a34a; color: white; border: none; border-radius: 10px; font-weight: 700; cursor: pointer; flex: 1.5; }
+        .btn-secondary { padding: 12px 20px; background: #e2e8f0; border: none; border-radius: 10px; font-weight: 600; cursor: pointer; flex: 1; }
+
+        /* Admin Results Panel */
+        .admin-modal-card { max-width: 650px; width: 100%; text-align: left; }
+        .result-bar-wrap { margin-bottom: 16px; background: #f8fafc; border: 1px solid #e2e8f0; padding: 12px 16px; border-radius: 12px; }
+        .result-top-info { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 8px; }
+        .prog-bg { height: 16px; background: #e2e8f0; border-radius: 9999px; overflow: hidden; }
+        .prog-fill { height: 100%; transition: width 0.6s ease; }
+
+        footer { text-align: center; margin-top: 40px; color: #64748b; font-size: 0.88rem; }
+        .admin-toggle-btn { background: #1e293b; color: white; border: none; padding: 8px 16px; border-radius: 8px; font-weight: 600; cursor: pointer; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="header-container">
+        <div class="banner-wrapper">
+            <img src="static/images/header_banner.jpg" alt="Poster" class="banner-img">
+            <div class="header-content">
+                <h1>వరకుంట గ్రామ పంచాయతీ ఎన్నికల పోలింగ్</h1>
+                <h2>ఎవరు గెలుస్తారు ? మీ ఓటు ఎవరికీ ?</h2>
+                <p>Varakuntla Grama Panchayat Elections • Secret Opinion Polling</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="instructions">
+        <div style="font-size: 1.5rem;">🗳️</div>
+        <div class="instructions-text">
+            మీ అభిమాన అభ్యర్థి లేదా గుర్తుపై క్లిక్ చేసి మీ అమూల్యమైన ఓటును వేయండి. (Click candidate or symbol to vote).
+        </div>
+    </div>
+
+    <!-- Candidate Cards -->
+    <div class="candidates-grid">
+        <!-- Candidate 1 -->
+        <div class="candidate-card border-red" onclick="openVoteModal(1, 'కొండ అక్కమ్మ', 'Konda Akkamma', 'మంచం', 'Cot', 'static/images/c1_full.png')">
+            <img src="static/images/c1_full.png" alt="కొండ అక్కమ్మ" class="card-banner-img">
+            <div class="symbol-pill" style="color: #dc2626;">గుర్తు: మంచం (Cot)</div>
+            <div class="card-body">
+                <h3 class="candidate-name-te" style="color: #dc2626;">కొండ అక్కమ్మ</h3>
+                <p class="candidate-name-en">Konda Akkamma</p>
+                <button class="vote-btn btn-red">👆 ఓటు వేయండి (Vote)</button>
+            </div>
+        </div>
+
+        <!-- Candidate 2 -->
+        <div class="candidate-card border-blue" onclick="openVoteModal(2, 'పంగా నాగమ్మ', 'Panga Nagamma', 'కత్తెర', 'Scissors', 'static/images/c2_full.png')">
+            <img src="static/images/c2_full.png" alt="పంగా నాగమ్మ" class="card-banner-img">
+            <div class="symbol-pill" style="color: #2563eb;">గుర్తు: కత్తెర (Scissors)</div>
+            <div class="card-body">
+                <h3 class="candidate-name-te" style="color: #2563eb;">పంగా నాగమ్మ</h3>
+                <p class="candidate-name-en">Panga Nagamma</p>
+                <button class="vote-btn btn-blue">👆 ఓటు వేయండి (Vote)</button>
+            </div>
+        </div>
+
+        <!-- Candidate 3 -->
+        <div class="candidate-card border-green" onclick="openVoteModal(3, 'బోయిళ్ల వెంకట సుబ్బమ్మ', 'Boyilla Venkata Subbamma', 'ఉంగరం', 'Diamond Ring', 'static/images/c3_full.png')">
+            <img src="static/images/c3_full.png" alt="బోయిళ్ల వెంకట సుబ్బమ్మ" class="card-banner-img">
+            <div class="symbol-pill" style="color: #15803d;">గుర్తు: ఉంగరం (Ring)</div>
+            <div class="card-body">
+                <h3 class="candidate-name-te" style="color: #15803d;">బోయిళ్ల వెంకట సుబ్బమ్మ</h3>
+                <p class="candidate-name-en">Boyilla Venkata Subbamma</p>
+                <button class="vote-btn btn-green">👆 ఓటు వేయండి (Vote)</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Voter Modal -->
+    <div class="modal-overlay" id="voteModal">
+        <div class="modal-card">
+            <div id="confirmStep">
+                <h3 style="color: #1e3a8a; margin-bottom: 8px;">ఓటు నిర్ధారణ (Confirm Vote)</h3>
+                <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 12px;">మీరు ఈ క్రింది అభ్యర్థికి ఓటు వేయాలనుకుంటున్నారా?</p>
+                <img id="modalImg" src="" style="width: 140px; height: 90px; object-fit: contain; margin-bottom: 10px;">
+                <h4 id="modalNameTe" style="font-size: 1.3rem;"></h4>
+                <p id="modalSymbol" style="font-weight: 700; color: #2563eb; margin: 4px 0 16px;"></p>
+                <div style="display: flex; gap: 10px;">
+                    <button class="btn-secondary" onclick="closeModal('voteModal')">రద్దు (Cancel)</button>
+                    <button class="btn-confirm" onclick="confirmVote()">ఓటు వేయి (Submit)</button>
+                </div>
+            </div>
+            <div id="successStep" style="display: none;">
+                <div style="font-size: 3.5rem; margin-bottom: 10px;">🗳️☝️</div>
+                <h3 style="color: #16a34a; margin-bottom: 8px;">ధన్యవాదాలు! మీ ఓటు నమోదైంది!</h3>
+                <p style="color: #334155; font-size: 0.9rem; margin-bottom: 16px;">పోలింగ్ నిబంధనల ప్రకారం ఫలితాలను అడ్మిన్ మాత్రమే వీక్షించగలరు.</p>
+                <button class="btn-confirm" style="width: 100%;" onclick="closeModal('voteModal')">సరే (Done)</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Password / Results Modal -->
+    <div class="modal-overlay" id="adminModal">
+        <div class="modal-card admin-modal-card">
+            <div id="adminLoginBox">
+                <h3 style="color: #0f172a; margin-bottom: 6px;">🔒 అడ్మిన్ లాగిన్ (Admin Login)</h3>
+                <p style="font-size: 0.88rem; color: #64748b; margin-bottom: 14px;">ఫలితాలు చూడటానికి పాస్‌వర్డ్ నమోదు చేయండి (Default: admin)</p>
+                <input type="password" id="adminPwd" placeholder="Password" style="width: 100%; padding: 12px; border: 2px solid #cbd5e1; border-radius: 8px; margin-bottom: 14px;">
+                <div style="display: flex; gap: 10px;">
+                    <button class="btn-secondary" onclick="closeModal('adminModal')">మూసివేయి (Close)</button>
+                    <button class="btn-confirm" onclick="verifyAdmin()">లాగిన్ (Login)</button>
+                </div>
+            </div>
+
+            <div id="adminResultsBox" style="display: none;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                    <h3 style="color: #1e3a8a;">📊 ప్రత్యక్ష ఫలితాలు (Live Results)</h3>
+                    <button onclick="resetAllVotes()" style="background: #fee2e2; color: #dc2626; border: 1px solid #fecaca; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: 600;">రీసెట్ (Reset 0)</button>
+                </div>
+                <div style="background: #eff6ff; padding: 10px 14px; border-radius: 8px; margin-bottom: 16px; font-weight: 600; color: #1e40af;">
+                    మొత్తం పోలైన ఓట్లు: <span id="adminTotalVotes">0</span>
+                </div>
+
+                <div id="adminResultsList"></div>
+
+                <button class="btn-secondary" style="width: 100%; margin-top: 14px;" onclick="closeModal('adminModal')">లాగౌట్ & మూసివేయి (Close)</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>వరకుంట గ్రామ పంచాయతీ ఎన్నికల పోలింగ్ సిస్టమ్ © 2026</p>
+        <button class="admin-toggle-btn" onclick="openAdminModal()">🔒 అడ్మిన్ లాగిన్ (Admin Results)</button>
+    </footer>
+
+    <script>
+        let selectedId = null;
+
+        // Initialize localStorage votes if not set
+        function getVotes() {
+            let v = localStorage.getItem('panchayat_votes');
+            if (!v) {
+                let init = { 1: 0, 2: 0, 3: 0 };
+                localStorage.setItem('panchayat_votes', JSON.stringify(init));
+                return init;
+            }
+            return JSON.parse(v);
+        }
+
+        const candidates = {
+            1: { nameTe: 'కొండ అక్కమ్మ', symbol: 'మంచం (Cot)', color: '#dc2626' },
+            2: { nameTe: 'పంగా నాగమ్మ', symbol: 'కత్తెర (Scissors)', color: '#2563eb' },
+            3: { nameTe: 'బోయిళ్ల వెంకట సుబ్బమ్మ', symbol: 'ఉంగరం (Ring)', color: '#15803d' }
+        };
+
+        function openVoteModal(id, nameTe, nameEn, symbolTe, symbolEn, img) {
+            selectedId = id;
+            document.getElementById('modalNameTe').innerText = nameTe + ' (' + nameEn + ')';
+            document.getElementById('modalSymbol').innerText = 'గుర్తు: ' + symbolTe + ' (' + symbolEn + ')';
+            document.getElementById('modalImg').src = img;
+            document.getElementById('confirmStep').style.display = 'block';
+            document.getElementById('successStep').style.display = 'none';
+            document.getElementById('voteModal').style.display = 'flex';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        function confirmVote() {
+            if (!selectedId) return;
+            let votes = getVotes();
+            votes[selectedId] = (votes[selectedId] || 0) + 1;
+            localStorage.setItem('panchayat_votes', JSON.stringify(votes));
+
+            document.getElementById('confirmStep').style.display = 'none';
+            document.getElementById('successStep').style.display = 'block';
+        }
+
+        function openAdminModal() {
+            document.getElementById('adminPwd').value = '';
+            document.getElementById('adminLoginBox').style.display = 'block';
+            document.getElementById('adminResultsBox').style.display = 'none';
+            document.getElementById('adminModal').style.display = 'flex';
+        }
+
+        function verifyAdmin() {
+            const pwd = document.getElementById('adminPwd').value;
+            if (pwd === 'admin') {
+                document.getElementById('adminLoginBox').style.display = 'none';
+                document.getElementById('adminResultsBox').style.display = 'block';
+                renderAdminResults();
+            } else {
+                alert('తప్పుడు పాస్‌వర్డ్! (Incorrect Password, try "admin")');
+            }
+        }
+
+        function renderAdminResults() {
+            const votes = getVotes();
+            const total = (votes[1] || 0) + (votes[2] || 0) + (votes[3] || 0);
+            document.getElementById('adminTotalVotes').innerText = total;
+
+            let html = '';
+            for (let id of [1, 2, 3]) {
+                const count = votes[id] || 0;
+                const pct = total > 0 ? ((count / total) * 100).toFixed(1) : '0.0';
+                const c = candidates[id];
+
+                html += `
+                    <div class="result-bar-wrap">
+                        <div class="result-top-info">
+                            <span style="color: ${c.color};">${c.nameTe} (${c.symbol})</span>
+                            <span style="color: ${c.color}; font-size: 1.15rem;">${pct}% (${count} ఓట్లు)</span>
+                        </div>
+                        <div class="prog-bg">
+                            <div class="prog-fill" style="width: ${pct}%; background: ${c.color};"></div>
+                        </div>
+                    </div>
+                `;
+            }
+            document.getElementById('adminResultsList').innerHTML = html;
+        }
+
+        function resetAllVotes() {
+            if (confirm('అన్ని ఓట్లను 0 కి రీసెట్ చేయాలనుకుంటున్నారా?')) {
+                localStorage.setItem('panchayat_votes', JSON.stringify({ 1: 0, 2: 0, 3: 0 }));
+                renderAdminResults();
+            }
+        }
+    </script>
+</body>
+</html>
